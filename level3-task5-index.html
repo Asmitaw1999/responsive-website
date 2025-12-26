@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognifyz Web Development - Level 3 Task 5</title>
+    <link rel="stylesheet" href="level3-task5-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>API Integration Demo</h1>
+            <p class="subtitle">Cognifyz Technologies - Where Data Meets Intelligence</p>
+        </header>
+        
+        <main class="content">
+            <section class="intro-section">
+                <h2>Fetching Data from JSONPlaceholder API</h2>
+                <p class="description">
+                    This page demonstrates how to fetch data from a public API (JSONPlaceholder) 
+                    and dynamically display it on the webpage using JavaScript.
+                </p>
+            </section>
+            
+            <section class="controls">
+                <div class="button-group">
+                    <button id="fetchPostsBtn" class="action-btn primary">
+                        📝 Fetch Posts
+                    </button>
+                    <button id="fetchUsersBtn" class="action-btn secondary">
+                        👥 Fetch Users
+                    </button>
+                    <button id="fetchPhotosBtn" class="action-btn tertiary">
+                        📷 Fetch Photos
+                    </button>
+                    <button id="clearBtn" class="action-btn danger">
+                        🗑️ Clear Data
+                    </button>
+                </div>
+            </section>
+            
+            <section class="loading" id="loadingIndicator" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading data...</p>
+            </section>
+            
+            <section class="data-section">
+                <div id="dataContainer" class="data-container">
+                    <div class="placeholder">
+                        <div class="placeholder-icon">🚀</div>
+                        <h3>Click a button above to fetch data!</h3>
+                        <p>Select from posts, users, or photos to see API integration in action.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="api-info">
+                <h2>API Endpoints Used</h2>
+                <div class="endpoint-grid">
+                    <div class="endpoint-card">
+                        <h3>Posts</h3>
+                        <code>https://jsonplaceholder.typicode.com/posts</code>
+                        <p>Returns a list of blog posts with titles and content.</p>
+                    </div>
+                    <div class="endpoint-card">
+                        <h3>Users</h3>
+                        <code>https://jsonplaceholder.typicode.com/users</code>
+                        <p>Returns user information including name, email, and address.</p>
+                    </div>
+                    <div class="endpoint-card">
+                        <h3>Photos</h3>
+                        <code>https://jsonplaceholder.typicode.com/photos</code>
+                        <p>Returns photo URLs and thumbnails with titles.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <p>&copy; 2025 Cognifyz Technologies - API Integration Project</p>
+        </footer>
+    </div>
+    
+    <script src="level3-task5-script.js"></script>
+</body>
+</html>

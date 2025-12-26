@@ -1,0 +1,564 @@
+// ========================================
+// VARIABLES
+// ========================================
+
+// Colors
+$primary-color: #667eea;
+$secondary-color: #764ba2;
+$tertiary-color: #f093fb;
+$quaternary-color: #f5576c;
+
+$text-dark: #2c3e50;
+$text-light: #7f8c8d;
+$text-white: #ffffff;
+
+$bg-light: #f5f5f5;
+$bg-white: #ffffff;
+$bg-gradient-primary: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+$bg-gradient-secondary: linear-gradient(135deg, $tertiary-color 0%, $quaternary-color 100%);
+
+// Typography
+$font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$font-size-base: 16px;
+$font-size-large: 1.2rem;
+$font-size-xlarge: 2rem;
+$line-height-base: 1.6;
+
+// Spacing
+$spacing-unit: 20px;
+$spacing-small: $spacing-unit / 2;
+$spacing-medium: $spacing-unit;
+$spacing-large: $spacing-unit * 2;
+$spacing-xlarge: $spacing-unit * 3;
+
+// Border Radius
+$border-radius-small: 8px;
+$border-radius-medium: 12px;
+$border-radius-large: 15px;
+$border-radius-xlarge: 20px;
+
+// Shadows
+$shadow-small: 0 2px 5px rgba(0, 0, 0, 0.1);
+$shadow-medium: 0 4px 15px rgba(0, 0, 0, 0.1);
+$shadow-large: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+// Transitions
+$transition-speed: 0.3s;
+$transition-ease: ease;
+
+// ========================================
+// MIXINS
+// ========================================
+
+// Flexbox center
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Flexbox column
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Card styling
+@mixin card-style($padding: $spacing-medium) {
+  background-color: $bg-white;
+  padding: $padding;
+  border-radius: $border-radius-large;
+  box-shadow: $shadow-medium;
+  transition: all $transition-speed $transition-ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-large;
+  }
+}
+
+// Gradient background
+@mixin gradient-bg($gradient: $bg-gradient-primary) {
+  background: $gradient;
+  color: $text-white;
+}
+
+// Button style
+@mixin button($bg-color: $primary-color) {
+  padding: 12px 30px;
+  background-color: $bg-color;
+  color: $text-white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all $transition-speed $transition-ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba($bg-color, 0.4);
+  }
+  
+  &:active {
+    transform: translateY(-1px);
+  }
+}
+
+// Responsive breakpoint
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == mobile {
+    @media screen and (max-width: 767px) {
+      @content;
+    }
+  }
+  @else if $breakpoint == tablet {
+    @media screen and (min-width: 768px) and (max-width: 1023px) {
+      @content;
+    }
+  }
+  @else if $breakpoint == desktop {
+    @media screen and (min-width: 1024px) {
+      @content;
+    }
+  }
+}
+
+// ========================================
+// GLOBAL STYLES
+// ========================================
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $text-dark;
+  background-color: $bg-light;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $spacing-medium;
+}
+
+// ========================================
+// HEADER
+// ========================================
+
+.header {
+  @include gradient-bg;
+  text-align: center;
+  padding: $spacing-xlarge;
+  border-radius: $border-radius-xlarge;
+  margin-bottom: $spacing-large;
+  box-shadow: $shadow-large;
+  
+  &__content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  &__title {
+    font-size: 3rem;
+    margin-bottom: $spacing-small;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    
+    @include respond-to(mobile) {
+      font-size: 2rem;
+    }
+  }
+  
+  &__subtitle {
+    font-size: $font-size-large;
+    margin-bottom: $spacing-small;
+    opacity: 0.9;
+  }
+  
+  &__description {
+    font-size: 1.1rem;
+    opacity: 0.95;
+  }
+}
+
+// ========================================
+// MAIN CONTENT
+// ========================================
+
+.main-content {
+  background-color: $bg-white;
+  border-radius: $border-radius-xlarge;
+  padding: $spacing-large;
+  box-shadow: $shadow-medium;
+}
+
+// ========================================
+// INTRO SECTION
+// ========================================
+
+.intro {
+  text-align: center;
+  margin-bottom: $spacing-xlarge;
+  
+  &__title {
+    color: $text-dark;
+    font-size: $font-size-xlarge;
+    margin-bottom: $spacing-medium;
+  }
+  
+  &__text {
+    color: $text-light;
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+}
+
+// ========================================
+// FEATURES SECTION
+// ========================================
+
+.features {
+  margin-bottom: $spacing-xlarge;
+  
+  &__title {
+    text-align: center;
+    font-size: $font-size-xlarge;
+    color: $text-dark;
+    margin-bottom: $spacing-large;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: $spacing-medium;
+  }
+}
+
+.feature-card {
+  @include card-style($spacing-large);
+  text-align: center;
+  
+  &__icon {
+    font-size: 3rem;
+    margin-bottom: $spacing-medium;
+  }
+  
+  &__title {
+    font-size: 1.3rem;
+    margin-bottom: $spacing-small;
+  }
+  
+  &__text {
+    color: $text-light;
+    line-height: 1.7;
+  }
+  
+  // Variations
+  &--primary {
+    border-top: 4px solid $primary-color;
+    
+    .feature-card__title {
+      color: $primary-color;
+    }
+  }
+  
+  &--secondary {
+    border-top: 4px solid $secondary-color;
+    
+    .feature-card__title {
+      color: $secondary-color;
+    }
+  }
+  
+  &--tertiary {
+    border-top: 4px solid $tertiary-color;
+    
+    .feature-card__title {
+      color: $tertiary-color;
+    }
+  }
+  
+  &--quaternary {
+    border-top: 4px solid $quaternary-color;
+    
+    .feature-card__title {
+      color: $quaternary-color;
+    }
+  }
+}
+
+// ========================================
+// CODE EXAMPLES SECTION
+// ========================================
+
+.code-examples {
+  margin-bottom: $spacing-xlarge;
+  
+  &__title {
+    text-align: center;
+    font-size: $font-size-xlarge;
+    color: $text-dark;
+    margin-bottom: $spacing-large;
+  }
+}
+
+.code-block {
+  margin-bottom: $spacing-medium;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: $border-radius-medium;
+  padding: $spacing-medium;
+  
+  &__title {
+    color: $primary-color;
+    font-size: 1.3rem;
+    margin-bottom: $spacing-small;
+  }
+  
+  &__content {
+    background-color: $text-dark;
+    color: #4ec9b0;
+    padding: $spacing-medium;
+    border-radius: $border-radius-small;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    
+    code {
+      color: #4ec9b0;
+    }
+  }
+}
+
+// ========================================
+// BENEFITS SECTION
+// ========================================
+
+.benefits {
+  margin-bottom: $spacing-xlarge;
+  
+  &__title {
+    text-align: center;
+    font-size: $font-size-xlarge;
+    color: $text-dark;
+    margin-bottom: $spacing-large;
+  }
+  
+  &__list {
+    @include flex-column;
+    gap: $spacing-medium;
+  }
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-medium;
+  padding: $spacing-medium;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: $border-radius-medium;
+  transition: transform $transition-speed $transition-ease;
+  
+  &:hover {
+    transform: translateX(10px);
+  }
+  
+  &__number {
+    @include flex-center;
+    min-width: 60px;
+    height: 60px;
+    background: $bg-gradient-primary;
+    color: $text-white;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  &__content {
+    flex: 1;
+  }
+  
+  &__title {
+    color: $text-dark;
+    font-size: 1.2rem;
+    margin-bottom: $spacing-small / 2;
+  }
+  
+  &__text {
+    color: $text-light;
+    line-height: 1.6;
+  }
+}
+
+// ========================================
+// SETUP SECTION
+// ========================================
+
+.setup {
+  margin-bottom: $spacing-xlarge;
+  
+  &__title {
+    text-align: center;
+    font-size: $font-size-xlarge;
+    color: $text-dark;
+    margin-bottom: $spacing-large;
+  }
+  
+  &__content {
+    @include flex-column;
+    gap: $spacing-medium;
+  }
+  
+  &__step {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-medium;
+    padding: $spacing-medium;
+    background-color: $bg-white;
+    border: 2px solid lighten($primary-color, 30%);
+    border-radius: $border-radius-medium;
+    
+    &-number {
+      @include flex-center;
+      min-width: 50px;
+      height: 50px;
+      background: $bg-gradient-primary;
+      color: $text-white;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+    
+    &-content {
+      flex: 1;
+      
+      h3 {
+        color: $text-dark;
+        font-size: 1.2rem;
+        margin-bottom: $spacing-small / 2;
+      }
+      
+      p {
+        color: $text-light;
+        margin-bottom: $spacing-small / 2;
+      }
+      
+      code {
+        display: block;
+        background-color: $text-dark;
+        color: #4ec9b0;
+        padding: $spacing-small;
+        border-radius: $border-radius-small;
+        font-family: 'Courier New', monospace;
+        margin-top: $spacing-small / 2;
+      }
+    }
+  }
+}
+
+// ========================================
+// CTA SECTION
+// ========================================
+
+.cta {
+  @include gradient-bg;
+  text-align: center;
+  padding: $spacing-xlarge;
+  border-radius: $border-radius-large;
+  margin-bottom: $spacing-large;
+  
+  &__content {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  &__title {
+    font-size: 2rem;
+    margin-bottom: $spacing-medium;
+  }
+  
+  &__text {
+    font-size: 1.1rem;
+    margin-bottom: $spacing-large;
+    opacity: 0.95;
+  }
+  
+  &__button {
+    @include button($bg-white);
+    color: $primary-color;
+    font-size: 1.1rem;
+    padding: 15px 40px;
+    
+    &:hover {
+      background-color: darken($bg-white, 5%);
+    }
+  }
+}
+
+// ========================================
+// FOOTER
+// ========================================
+
+.footer {
+  text-align: center;
+  padding: $spacing-medium;
+  background-color: $text-dark;
+  color: $text-white;
+  border-radius: $border-radius-medium;
+  margin-top: $spacing-large;
+  
+  &__text {
+    margin: 0;
+  }
+}
+
+// ========================================
+// RESPONSIVE DESIGN
+// ========================================
+
+@include respond-to(mobile) {
+  .container {
+    padding: $spacing-small;
+  }
+  
+  .header {
+    padding: $spacing-large;
+    
+    &__title {
+      font-size: 1.8rem;
+    }
+  }
+  
+  .main-content {
+    padding: $spacing-medium;
+  }
+  
+  .features__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .benefit-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .setup__step {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@include respond-to(tablet) {
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

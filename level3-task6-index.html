@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognifyz Web Development - Level 3 Task 6</title>
+    <link rel="stylesheet" href="level3-task6-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <p class="subtitle">Cognifyz Technologies - Where Data Meets Intelligence</p>
+        </header>
+        
+        <main class="content">
+            <section class="form-section">
+                <h2>User Registration Form</h2>
+                <p class="form-description">
+                    Fill out the form below to register. All fields are validated on the client-side 
+                    to ensure data integrity before submission.
+                </p>
+                
+                <form id="registrationForm" class="registration-form" novalidate>
+                    <!-- Name Field -->
+                    <div class="form-group">
+                        <label for="fullName">
+                            <span class="label-text">Full Name</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                        <span class="error-message" id="fullNameError"></span>
+                    </div>
+                    
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="email">
+                            <span class="label-text">Email Address</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="your.email@example.com"
+                            required
+                        >
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+                    
+                    <!-- Phone Field -->
+                    <div class="form-group">
+                        <label for="phone">
+                            <span class="label-text">Phone Number</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            name="phone" 
+                            placeholder="(123) 456-7890"
+                            required
+                        >
+                        <span class="error-message" id="phoneError"></span>
+                    </div>
+                    
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="password">
+                            <span class="label-text">Password</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter a strong password"
+                            required
+                        >
+                        <span class="error-message" id="passwordError"></span>
+                        <span class="help-text">Must be at least 8 characters with uppercase, lowercase, and number</span>
+                    </div>
+                    
+                    <!-- Confirm Password Field -->
+                    <div class="form-group">
+                        <label for="confirmPassword">
+                            <span class="label-text">Confirm Password</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            placeholder="Re-enter your password"
+                            required
+                        >
+                        <span class="error-message" id="confirmPasswordError"></span>
+                    </div>
+                    
+                    <!-- Date of Birth Field -->
+                    <div class="form-group">
+                        <label for="dateOfBirth">
+                            <span class="label-text">Date of Birth</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="date" 
+                            id="dateOfBirth" 
+                            name="dateOfBirth"
+                            required
+                        >
+                        <span class="error-message" id="dateOfBirthError"></span>
+                    </div>
+                    
+                    <!-- Gender Field -->
+                    <div class="form-group">
+                        <label>
+                            <span class="label-text">Gender</span>
+                            <span class="required">*</span>
+                        </label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="male" required>
+                                <span>Male</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="female" required>
+                                <span>Female</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="other" required>
+                                <span>Other</span>
+                            </label>
+                        </div>
+                        <span class="error-message" id="genderError"></span>
+                    </div>
+                    
+                    <!-- Country Field -->
+                    <div class="form-group">
+                        <label for="country">
+                            <span class="label-text">Country</span>
+                            <span class="required">*</span>
+                        </label>
+                        <select id="country" name="country" required>
+                            <option value="">Select your country</option>
+                            <option value="us">United States</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="ca">Canada</option>
+                            <option value="au">Australia</option>
+                            <option value="in">India</option>
+                            <option value="de">Germany</option>
+                            <option value="fr">France</option>
+                            <option value="jp">Japan</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <span class="error-message" id="countryError"></span>
+                    </div>
+                    
+                    <!-- Terms and Conditions -->
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <span>I agree to the <a href="#" class="link">Terms and Conditions</a></span>
+                        </label>
+                        <span class="error-message" id="termsError"></span>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="form-group">
+                        <button type="submit" class="submit-btn">
+                            Register Now
+                        </button>
+                        <button type="reset" class="reset-btn">
+                            Reset Form
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Success Message -->
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <div class="success-icon">✓</div>
+                    <h3>Registration Successful!</h3>
+                    <p>Your account has been created successfully.</p>
+                </div>
+            </section>
+            
+            <section class="validation-info">
+                <h2>Validation Rules</h2>
+                <div class="validation-grid">
+                    <div class="validation-card">
+                        <h3>📝 Name</h3>
+                        <p>Must contain at least 3 characters and only letters and spaces</p>
+                    </div>
+                    <div class="validation-card">
+                        <h3>📧 Email</h3>
+                        <p>Must be a valid email format (e.g., user@domain.com)</p>
+                    </div>
+                    <div class="validation-card">
+                        <h3>📱 Phone</h3>
+                        <p>Must be 10 digits (with optional formatting)</p>
+                    </div>
+                    <div class="validation-card">
+                        <h3>🔒 Password</h3>
+                        <p>Minimum 8 characters with uppercase, lowercase, and number</p>
+                    </div>
+                    <div class="validation-card">
+                        <h3>🎂 Age</h3>
+                        <p>Must be at least 18 years old</p>
+                    </div>
+                    <div class="validation-card">
+                        <h3>✅ Required</h3>
+                        <p>All fields marked with * are mandatory</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <p>&copy; 2025 Cognifyz Technologies - Form Validation Project</p>
+        </footer>
+    </div>
+    
+    <script src="level3-task6-script.js"></script>
+</body>
+</html>

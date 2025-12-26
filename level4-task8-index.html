@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognifyz Web Development - Level 4 Task 8</title>
+    <link rel="stylesheet" href="level4-task8-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header__content">
+                <h1 class="header__title">CSS Preprocessing with Sass</h1>
+                <p class="header__subtitle">Cognifyz Technologies - Where Data Meets Intelligence</p>
+                <p class="header__description">Modern CSS development with variables, nesting, and mixins</p>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <section class="intro">
+                <h2 class="intro__title">What is Sass?</h2>
+                <p class="intro__text">
+                    Sass (Syntactically Awesome Style Sheets) is a CSS preprocessor that extends CSS with features like variables, nested rules, mixins, and functions. It makes CSS more maintainable, themeable, and extendable.
+                </p>
+            </section>
+            
+            <section class="features">
+                <h2 class="features__title">Sass Features Demonstrated</h2>
+                <div class="features__grid">
+                    <div class="feature-card feature-card--primary">
+                        <div class="feature-card__icon">💡</div>
+                        <h3 class="feature-card__title">Variables</h3>
+                        <p class="feature-card__text">Store reusable values like colors, fonts, and sizes in variables for easy maintenance.</p>
+                    </div>
+                    
+                    <div class="feature-card feature-card--secondary">
+                        <div class="feature-card__icon">🎯</div>
+                        <h3 class="feature-card__title">Nesting</h3>
+                        <p class="feature-card__text">Nest CSS selectors to create hierarchical, readable stylesheets that mirror HTML structure.</p>
+                    </div>
+                    
+                    <div class="feature-card feature-card--tertiary">
+                        <div class="feature-card__icon">🔧</div>
+                        <h3 class="feature-card__title">Mixins</h3>
+                        <p class="feature-card__text">Create reusable style blocks with parameters for consistent, DRY code.</p>
+                    </div>
+                    
+                    <div class="feature-card feature-card--quaternary">
+                        <div class="feature-card__icon">📦</div>
+                        <h3 class="feature-card__title">Partials</h3>
+                        <p class="feature-card__text">Split stylesheets into smaller, modular files for better organization.</p>
+                    </div>
+                    
+                    <div class="feature-card feature-card--primary">
+                        <div class="feature-card__icon">➕</div>
+                        <h3 class="feature-card__title">Operators</h3>
+                        <p class="feature-card__text">Perform mathematical operations directly in your stylesheets.</p>
+                    </div>
+                    
+                    <div class="feature-card feature-card--secondary">
+                        <div class="feature-card__icon">🎨</div>
+                        <h3 class="feature-card__title">Functions</h3>
+                        <p class="feature-card__text">Use built-in functions to manipulate colors, strings, numbers, and more.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="code-examples">
+                <h2 class="code-examples__title">Sass Code Examples</h2>
+                
+                <div class="code-block">
+                    <h3 class="code-block__title">Variables</h3>
+                    <pre class="code-block__content"><code>// Define variables
+$primary-color: #667eea;
+$secondary-color: #764ba2;
+$font-main: 'Segoe UI', sans-serif;
+$spacing-unit: 20px;
+
+// Use variables
+.button {
+  background: $primary-color;
+  font-family: $font-main;
+  padding: $spacing-unit;
+}</code></pre>
+                </div>
+                
+                <div class="code-block">
+                    <h3 class="code-block__title">Nesting</h3>
+                    <pre class="code-block__content"><code>// Nested selectors
+.card {
+  padding: 20px;
+  
+  &__title {
+    font-size: 24px;
+    color: $primary-color;
+  }
+  
+  &__content {
+    margin-top: 15px;
+    
+    p {
+      line-height: 1.6;
+    }
+  }
+}</code></pre>
+                </div>
+                
+                <div class="code-block">
+                    <h3 class="code-block__title">Mixins</h3>
+                    <pre class="code-block__content"><code>// Define mixin
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Use mixin
+.container {
+  @include flex-center;
+  min-height: 100vh;
+}</code></pre>
+                </div>
+            </section>
+            
+            <section class="benefits">
+                <h2 class="benefits__title">Benefits of Using Sass</h2>
+                <div class="benefits__list">
+                    <div class="benefit-item">
+                        <span class="benefit-item__number">01</span>
+                        <div class="benefit-item__content">
+                            <h3 class="benefit-item__title">Better Organization</h3>
+                            <p class="benefit-item__text">Split your CSS into logical, modular files for easier maintenance and collaboration.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <span class="benefit-item__number">02</span>
+                        <div class="benefit-item__content">
+                            <h3 class="benefit-item__title">DRY Principle</h3>
+                            <p class="benefit-item__text">Don't Repeat Yourself - reuse code with variables, mixins, and functions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <span class="benefit-item__number">03</span>
+                        <div class="benefit-item__content">
+                            <h3 class="benefit-item__title">Maintainability</h3>
+                            <p class="benefit-item__text">Change one variable to update colors throughout your entire project.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <span class="benefit-item__number">04</span>
+                        <div class="benefit-item__content">
+                            <h3 class="benefit-item__title">Advanced Features</h3>
+                            <p class="benefit-item__text">Use functions, conditionals, loops, and mathematical operations in your styles.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="setup">
+                <h2 class="setup__title">Getting Started with Sass</h2>
+                <div class="setup__content">
+                    <div class="setup__step">
+                        <div class="setup__step-number">1</div>
+                        <div class="setup__step-content">
+                            <h3>Install Sass</h3>
+                            <p>Install Sass globally using npm:</p>
+                            <code>npm install -g sass</code>
+                        </div>
+                    </div>
+                    
+                    <div class="setup__step">
+                        <div class="setup__step-number">2</div>
+                        <div class="setup__step-content">
+                            <h3>Create SCSS File</h3>
+                            <p>Create a file with .scss extension (e.g., styles.scss)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="setup__step">
+                        <div class="setup__step-number">3</div>
+                        <div class="setup__step-content">
+                            <h3>Compile to CSS</h3>
+                            <p>Compile your Sass file to CSS:</p>
+                            <code>sass styles.scss styles.css</code>
+                        </div>
+                    </div>
+                    
+                    <div class="setup__step">
+                        <div class="setup__step-number">4</div>
+                        <div class="setup__step-content">
+                            <h3>Watch for Changes</h3>
+                            <p>Auto-compile on file changes:</p>
+                            <code>sass --watch styles.scss:styles.css</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="cta">
+                <div class="cta__content">
+                    <h2 class="cta__title">Ready to Level Up Your CSS?</h2>
+                    <p class="cta__text">Start using Sass today and make your stylesheets more powerful and maintainable!</p>
+                    <button class="cta__button">Get Started</button>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <p class="footer__text">&copy; 2025 Cognifyz Technologies - Sass Preprocessing Tutorial</p>
+        </footer>
+    </div>
+</body>
+</html>
